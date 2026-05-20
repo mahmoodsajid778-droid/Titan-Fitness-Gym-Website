@@ -27,8 +27,12 @@ export default function About() {
         <div className="about-visual">
           <div className="about-corner-accent" />
           <div className="about-image-box">
-            <div className="about-image-content">
-              <div className="about-icon-large">🏋️‍♂️</div>
+            <img
+              src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=900&q=80&auto=format&fit=crop"
+              alt="Elite Training at Titan Fitness"
+              className="about-gym-img"
+            />
+            <div className="about-img-overlay">
               <div className="about-image-label">Train. Grow. Dominate.</div>
             </div>
           </div>

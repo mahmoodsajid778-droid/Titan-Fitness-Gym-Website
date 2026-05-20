@@ -6,6 +6,7 @@ const trainers = [
     specialty: 'Powerlifting',
     experience: '12 yrs',
     clients: '200+',
+    bg: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80&auto=format&fit=crop',
   },
   {
     initials: 'SA',
@@ -14,6 +15,7 @@ const trainers = [
     specialty: 'HIIT',
     experience: '8 yrs',
     clients: '150+',
+    bg: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500&q=80&auto=format&fit=crop',
   },
   {
     initials: 'DJ',
@@ -22,6 +24,7 @@ const trainers = [
     specialty: 'Boxing & MMA',
     experience: '10 yrs',
     clients: '120+',
+    bg: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=500&q=80&auto=format&fit=crop',
   },
   {
     initials: 'LP',
@@ -30,6 +33,7 @@ const trainers = [
     specialty: 'Recovery',
     experience: '7 yrs',
     clients: '180+',
+    bg: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500&q=80&auto=format&fit=crop',
   },
 ]
 
@@ -49,7 +53,7 @@ export default function Trainers() {
         <div className="trainers-grid">
           {trainers.map((t) => (
             <div key={t.name} className="trainer-card">
-              <div className="trainer-photo">
+              <div className="trainer-photo" style={{ backgroundImage: `url(${t.bg})` }}>
                 <div className="trainer-photo-bg" aria-hidden="true" />
                 <div className="trainer-initials">{t.initials}</div>
                 <div className="trainer-specialty-badge">
