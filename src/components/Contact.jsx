@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
 const contactDetails = [
-  { icon: '📍', label: 'Address', value: '1247 Iron District, New York, NY 10001' },
-  { icon: '📞', label: 'Phone', value: '+1 (800) 884-2672' },
+  { icon: '📍', label: 'Address', value: 'Bata pur, Lahore' },
+  { icon: '📞', label: 'Phone', value: '+92 340 7166377 ' },
   { icon: '✉️', label: 'Email', value: 'hello@titanfitness.com' },
   { icon: '🕐', label: 'Hours', value: 'Mon–Fri: 5am–11pm · Sat–Sun: 6am–9pm' },
 ]
