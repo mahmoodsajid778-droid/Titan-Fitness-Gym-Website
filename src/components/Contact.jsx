@@ -10,14 +10,34 @@ const contactDetails = [
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', plan: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setSubmitted(true)
+    setLoading(true)
+    setError('')
+    try {
+      const res = await fetch('https://formspree.io/f/xkoebyrq', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      if (res.ok) {
+        setSubmitted(true)
+      } else {
+        const data = await res.json()
+        setError(data?.errors?.[0]?.message || 'Something went wrong. Please try again.')
+      }
+    } catch {
+      setError('Network error. Please check your connection and try again.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -139,8 +159,11 @@ export default function Contact() {
                     />
                   </div>
 
-                  <button type="submit" className="btn-primary form-submit">
-                    Send Message ➜
+                  {error && (
+                    <p style={{ color: '#ff4d4d', fontSize: '14px', marginBottom: '12px' }}>{error}</p>
+                  )}
+                  <button type="submit" className="btn-primary form-submit" disabled={loading}>
+                    {loading ? 'Sending…' : 'Send Message ➜'}
                   </button>
                 </form>
               </>
